@@ -5,7 +5,7 @@
 
 Single keys do nothing while you type in a text field, such as search, keywords or a slider's value; click the grid or the image to get them back. The menu bar lists these commands too, with a single key after the name, as in Pick (P).
 
-In the Library grid, stars, flags and rotation apply to every selected image. In Loupe, Compare and Develop they apply to the image shown.
+In the Library grid, stars, flags and rotation apply to every selected image. In Loupe, Compare and Develop they apply to the image shown, and in Survey to the focused pane.
 
 ## Views and navigation
 
@@ -15,10 +15,20 @@ In the Library grid, stars, flags and rotation apply to every selected image. In
 | Space | Grid ↔ Loupe |
 | ←, → | Previous / next image (loads it in Loupe, Compare and Develop) |
 | Return | Open the selection in Develop |
+| ↑, ↓ | Pan a zoomed-in image in Loupe and Develop, and ← → too, when Settings › Library › Arrow keys pan a zoomed-in image is on (at fit ← → still step) |
 | Z | Toggle fit / 100% |
+| F | Full-screen image (from the grid, in Loupe): the pointer at the left, right or bottom edge brings in the library panel, Develop's adjustments or the filmstrip. F or Esc leaves |
+| Two-finger swipe left / right | Next / previous image, at fit in Loupe and Develop (one image per swipe) |
+| Pinch, or scroll with ⌥ or ⌘ | Zoom about the pointer |
+| Double-click, or double-tap with two fingers | Toggle fit / 100% at the pointer |
+| Hold the mouse button on a fitted image | Magnifier: one image pixel per point under the pointer, until you let go (not while a Develop tool is on) |
 | ⌘0, ⌘1, ⌘=, ⌘- | Fit, 100%, zoom in, zoom out (in the grid, ⌘= and ⌘- size the thumbnails) |
 | ⇧X | Compare: make the candidate the Select |
+| N | Survey: the 2 to 4 selected images side by side (in Survey, ← and → move the focus) |
+| / | Survey: take the focused image out and deselect it |
 | ⇧⌘O | Open folder |
+| ⌘Return | Slideshow of the selection, or of every image the filter shows (in the show: ← and → step, Space pauses, Esc ends) |
+| ⌥⌘←, ⌥⌘→ | Back / forward through the folders opened, back to the images you had selected |
 | ⌘, | Settings |
 | ⌘? | Latent Help (these pages) |
 
@@ -35,14 +45,15 @@ In the Library grid, stars, flags and rotation apply to every selected image. In
 
 | Keys | Action |
 |---|---|
-| ⌘Z, ⇧⌘Z | Undo, redo |
+| ⌘Z, ⇧⌘Z | Undo, redo (in Develop, the image's edit history; elsewhere, what you did in the Library, moves and renames included) |
 | `\` | Before / after |
 | ⌘U | Auto adjust |
 | R | Crop and straighten tool |
 | H | Spot removal tool |
-| [, ] | Smaller, larger brush or spot (while the mask brush or spot removal is on) |
-| ⌫ | Delete the selected spot patch |
-| Esc | Leave any on-image tool |
+| Y | Red-eye tool |
+| [, ] | Smaller, larger brush or spot (while the mask brush, spot removal or red-eye is on) |
+| ⌫ | Delete the selected spot patch or red-eye spot |
+| Esc | Leave any on-image tool; with none on, leave the full-screen image |
 | ⇧⌘C, ⇧⌘V | Copy / paste settings (to the whole selection in the Library) |
 | Double-click a slider | Reset it |
 | Click a slider's value | Type a value: Return or Tab applies it, Esc cancels, ↑ and ↓ step it (with ⇧, ten steps) |
@@ -53,3 +64,12 @@ In the Library grid, stars, flags and rotation apply to every selected image. In
 |---|---|
 | ⇧⌘E | Export the selection |
 | ⌥⌘R | Reveal the selection in Finder |
+| ⌘P | Print the selection (in Library) or the image shown |
+| ⌘E | Edit in External Editor: a 16-bit TIFF of the open or selected image, opened in the app chosen in Settings |
+
+## Files
+
+| Keys | Action |
+|---|---|
+| F2 | Rename the selected image (its sidecar and thumbnail follow) |
+| Drag images onto a sidebar folder | Move them there with their edits (hold ⌥ to copy) |
