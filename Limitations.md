@@ -47,6 +47,23 @@ An honest list. Some are design decisions, some are unfinished work, some are th
 - **The print panel's preview is drawn from thumbnails.** It shows the layout; the photos themselves are rendered for the printer only when you print.
 - **Showing and hiding the sidebar and filmstrip has no keyboard shortcut or menu item.** The filmstrip has its film button in the status bar.
 
+## Photo Merge
+
+- **HDR, Panorama and HDR Panorama.** HDR Panorama (⌃⇧M) is **experimental**: it works and is tested end to end, but only against synthetic sweeps and against overlapping windows cut out of a real bracket, because no real HDR panorama exists to check it with. A real bracketed sweep — changing light, parallax across positions, brackets that drift — has never been tried. Focus stacking isn't planned (Lightroom doesn't have it either).
+- **Panoramas are one row.** One sweep, left to right or right to left. Several rows stacked into a grid, and full 360° panoramas that join back to their start, aren't built. (The corner matcher the plan said they would need does exist now — it is the panorama's registration fallback — but the rest of the work hasn't been done.)
+- **Parallax.** When the camera moves sideways instead of turning on the spot, near things shift against far things and no stitch lines both up: edges close to the camera can look doubled. The dialog warns when the photos only match to several pixels.
+- **A panorama too big to edit is made smaller, never refused.** The dialog says what it would have been, what it will be and why (memory, or the largest picture the graphics processor can hold), and waits for you to agree. The limit is this Mac's: the same sweep merges larger on a bigger machine.
+- **A photo that can't be joined is left out** and named in a warning; the panorama is made from the rest. The usual cause is too little overlap — aim for about 30%.
+- **Auto Align moves whole frames.** It lines up handheld brackets, but near and far things that shifted against each other (parallax) still show slightly doubled edges. A frame it can't align is merged unaligned if it looks within a pixel or so, or left out of the merge otherwise; the dialog says which.
+- **Deghost compares brightness and colour,** and takes each moving area whole from one frame, so something that moved in front of an equally bright background is caught. What it can't fix is parallax, and deghosted areas come from a single frame, with its noise. The dialog's preview and its deghost overlay are small, about 1,000 pixels across, and past a long edge of about 6,100 pixels (roughly 25 MP and up) the overlay is a rougher guide to what the merge takes from one frame.
+- **Raw files from Bayer sensors only,** all from one camera at one size and orientation. An already-merged photo can't be merged to HDR again, though a panorama will stitch HDR merges (which is how HDR Panorama works). An HDR merge takes at most 9 photos, or 5 on an 8 GB Mac; a panorama has no frame limit and is made smaller instead of refused.
+- **A panorama's lens corrections need a lens Latent can identify.** Distortion, vignetting and chromatic aberration are baked into the stitch, but only when the bundled Lensfun subset matches the lens. When it doesn't, the panorama is stitched uncorrected, nothing warns about it, and because the result is recorded as already corrected, Develop won't correct it afterwards either.
+- **Edits on the bracket's photos aren't used.** The merge reads the raw files; the result starts unedited at the reference photo's exposure.
+- **The merge options are few, and differ by kind.** HDR offers Auto Align, Deghost (with Show Deghost Overlay, which isn't remembered) and Auto Settings, plus a reference photo you pick that lasts for that merge only — HDR Merge Without Dialog always chooses the reference automatically. Panorama offers Projection, Auto Crop and Auto Settings. HDR Panorama offers both sets. There is nothing else to tune.
+- **No re-merge.** The result records which photos made it, but Latent can't merge them again from that record, and a merge can't be undone except by deleting its DNG in Finder.
+- **Merged DNGs are large and uncompressed,** about 6 bytes per pixel (roughly 145 MB for 24 MP). Merges write DNG; export still doesn't.
+- **A merged DNG copied in from Finder without its sidecar** is catalogued as a plain DNG; the record of what made it stays inside the file, unread.
+
 ## Editing
 
 - **Masks are placed once.** A gradient or radial cannot be dragged into a new position after placement; delete and redraw.
